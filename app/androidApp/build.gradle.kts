@@ -21,6 +21,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":clientApp"))
+    implementation(project(":core"))
+    implementation(project(":shared"))
     implementation(libs.androidx.activity.compose)
 }
