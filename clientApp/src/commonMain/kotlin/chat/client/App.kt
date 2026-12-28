@@ -49,8 +49,16 @@ fun App(dbPath: String = "chat-client.db") {
         Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("MQTT 聊天", style = MaterialTheme.typography.headlineSmall)
             Text("狀態：$status　user_id：${core?.userId ?: "（未註冊）"}")
-            OutlinedTextField(serverPub, { serverPub = it }, label = { Text("server 公鑰（base64）") },
-                modifier = Modifier.fillMaxWidth())
+            var showAdvanced by remember { mutableStateOf(false) }
+            TextButton(onClick = { showAdvanced = !showAdvanced }) {
+                Text(if (showAdvanced) "隱藏進階設定" else "進階設定")
+            }
+            if (showAdvanced) {
+                OutlinedTextField(serverPub, { serverPub = it }, label = { Text("server 公鑰（base64）") },
+                    modifier = Modifier.fillMaxWidth())
+                Text("init broker：broker.emqx.io:8883　namespace：mqtt-chat-test/",
+                    style = MaterialTheme.typography.bodySmall)
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(nickname, { nickname = it }, label = { Text("暱稱") }, modifier = Modifier.weight(1f))
                 OutlinedTextField(invite, { invite = it }, label = { Text("邀請碼") }, modifier = Modifier.weight(1f))
